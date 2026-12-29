@@ -1,0 +1,12 @@
+{
+  "name": "snoaper-tools",
+  "interface": { "displayName": "Snoaper Tools" },
+  "plugins": [
+    {
+      "name": "agent-limit",
+      "source": { "source": "local", "path": "./plugins/agent-limit" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    }
+  ]
+}

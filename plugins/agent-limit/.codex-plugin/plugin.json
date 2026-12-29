@@ -1,0 +1,18 @@
+{
+  "name": "agent-limit",
+  "version": "1.0.0",
+  "description": "Set a per-project cap on concurrent Codex subagents with a local slider or a direct command.",
+  "author": { "name": "snoaper" },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Agent Limit",
+    "shortDescription": "Adjust concurrent subagents per project",
+    "longDescription": "Open the local 6–128 slider, set a specific limit, inspect the project setting or restore the inherited default. Requires Python 3.11 or later.",
+    "category": "Productivity",
+    "defaultPrompt": [
+      "Open the agent limit slider for this project.",
+      "Show the current project agent limit.",
+      "Set the concurrent subagent limit to 12 for this project."
+    ]
+  }
+}

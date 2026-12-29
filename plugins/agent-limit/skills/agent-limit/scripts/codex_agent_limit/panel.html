@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Local project settings · Agent Limit</title>
+  <style nonce="{{nonce}}">
+    :root {
+      color-scheme: light dark;
+      --paper: light-dark(white, #232323);
+      --bg: light-dark(#f6f6f5, #171717);
+      --ink: light-dark(#202020, #f5f5f5);
+      --soft: light-dark(#616161, #bbb);
+      --edge: light-dark(#e4e4e4, #414141);
+      --accent: light-dark(#1063d6, #75b4ff);
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font:
+        15px/1.5 system-ui,
+        sans-serif;
+      margin: 0;
+      padding: clamp(24px, 12vh, 120px) 16px;
+    }
+    main {
+      max-width: 610px;
+      margin: auto;
+    }
+    header,
+    .row,
+    .scale {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    header {
+      margin-bottom: 24px;
+    }
+    h1 {
+      font-size: 23px;
+      letter-spacing: -0.7px;
+      margin: 0;
+      line-height: 1.25;
+    }
+    section {
+      border: 1px solid var(--edge);
+      background: var(--paper);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 4px 16px #00000005;
+    }
+    p {
+      margin: 4px 0 0;
+      color: var(--soft);
+      font-size: 14px;
+    }
+    label {
+      font-weight: 600;
+    }
+    button,
+    input {
+      font: inherit;
+      color: inherit;
+    }
+    button {
+      cursor: pointer;
+      border: 1px solid var(--edge);
+      background: var(--paper);
+      padding: 8px 17px;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+    button:hover {
+      filter: brightness(0.94);
+    }
+    :focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 4px;
+    }
+    #toggle {
+      appearance: none;
+      flex: none;
+      margin: 0;
+      width: 44px;
+      height: 26px;
+      border-radius: 30px;
+      background: #898989;
+      cursor: pointer;
+      padding: 3px;
+    }
+    #toggle:before {
+      content: "";
+      display: block;
+      width: 20px;
+      height: 20px;
+      background: white;
+      border-radius: 50%;
+      transition: transform 0.15s;
+    }
+    #toggle:checked {
+      background: #136bde;
+    }
+    #toggle:checked:before {
+      transform: translateX(18px);
+    }
+    #controls {
+      margin-top: 22px;
+      border-top: 1px solid var(--edge);
+      padding-top: 20px;
+    }
+    #value {
+      width: 80px;
+      text-align: center;
+      padding: 6px;
+      border-radius: 9px;
+      border: 1px solid var(--edge);
+      background: var(--bg);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+    #limit {
+      width: 100%;
+      accent-color: var(--accent);
+      margin: 18px 0 0;
+      cursor: pointer;
+    }
+    .scale {
+      color: var(--soft);
+      font-size: 13px;
+    }
+
+    .path {
+      font-size: 13px;
+      color: var(--soft);
+      margin: -16px 0 24px;
+      overflow-wrap: anywhere;
+    }
+    .actions {
+      margin-top: 20px;
+      font-size: 14px;
+      color: var(--soft);
+    }
+    .buttons {
+      gap: 8px;
+    }
+    #save {
+      background: #1366d9;
+      border-color: transparent;
+      color: white;
+    }
+    button:disabled {
+      opacity: 0.48;
+      cursor: default;
+    }
+    footer {
+      color: var(--soft);
+      font-size: 13px;
+      margin: 20px 0;
+    }
+    .done {
+      background: var(--paper);
+      border: 1px solid var(--edge);
+      padding: 22px;
+      border-radius: 16px;
+      font-size: 15px;
+      color: var(--ink);
+    }
+    @media (max-width: 420px) {
+      section {
+        padding: 18px;
+      }
+      .actions {
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .buttons {
+        margin-left: auto;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #toggle:before {
+        transition: none;
+      }
+    }
+  </style>
+  <main>
+    <header><h1>Local project settings</h1></header>
+    <div class="path">{{project}}</div>
+    <form>
+      <section>
+        <div class="row">
+          <div>
+            <label for="toggle">Limit agents per thread</label>
+            <p id="status">Use the default for this project.</p>
+          </div>
+          <input
+            type="checkbox"
+            role="switch"
+            id="toggle"
+            aria-controls="controls"
+            aria-describedby="status"
+          />
+        </div>
+        <div id="controls" hidden>
+          <div class="row">
+            <label for="limit">Maximum concurrent subagents</label
+            ><input
+              type="number"
+              min="6"
+              max="128"
+              step="1"
+              value="6"
+              id="value"
+              required
+              aria-label="Exact subagent limit"
+            />
+          </div>
+          <input type="range" min="6" max="128" step="1" value="6" id="limit" />
+          <div class="scale"><span>6</span><span>128</span></div>
+          <p>
+            The primary agent doesn’t count toward this limit. Higher limits can
+            increase usage.
+          </p>
+        </div>
+      </section>
+      <div class="row actions">
+        <span id="current"></span>
+        <div class="row buttons">
+          <button type="button" id="cancel">Cancel</button>
+          <button id="save" type="submit">Save</button>
+        </div>
+      </div>
+    </form>
+    <footer role="status" id="feedback">
+      Changes apply to new sessions in this trusted project. Available capacity
+      may be lower.
+    </footer>
+  </main>
+  <script nonce="{{nonce}}">
+    const find = (id) => document.getElementById(id);
+    const initial = JSON.parse("{{limit}}");
+    const toggle = find("toggle"),
+      slider = find("limit"),
+      field = find("value");
+    const form = document.querySelector("form"),
+      feedback = find("feedback");
+    const save = find("save"),
+      cancel = find("cancel");
+    const outside = initial !== null && (initial < 6 || initial > 128);
+    let selected = !outside;
+
+    toggle.checked = initial !== null;
+    slider.value = outside ? 6 : (initial ?? 6);
+    field.value = outside ? "" : slider.value;
+    find("current").textContent =
+      initial === null
+        ? "Current limit · Default"
+        : "Current limit · " + initial;
+
+    function render() {
+      const on = toggle.checked;
+      find("controls").hidden = !on;
+      field.disabled = slider.disabled = !on;
+      find("status").textContent = on
+        ? "Set a custom limit for this project."
+        : "Use the default for this project.";
+      const invalid = on && (!selected || !field.validity.valid);
+      save.disabled = invalid || (on ? field.valueAsNumber : null) === initial;
+      if (invalid) {
+        feedback.textContent = selected
+          ? "Choose a whole number from 6 to 128."
+          : "Your current limit is outside this range. Choose a new value or turn off the override.";
+      } else {
+        feedback.textContent = on
+          ? "Changes apply to new sessions in this trusted project. Available capacity may be lower."
+          : "With the override off, Codex inherits its limit from your other settings.";
+      }
+    }
+    toggle.addEventListener("change", render);
+    slider.addEventListener("input", () => {
+      selected = true;
+      field.value = slider.value;
+      render();
+    });
+    field.addEventListener("input", () => {
+      selected = true;
+      if (field.validity.valid) slider.value = field.value;
+      render();
+    });
+
+    async function finish(payload) {
+      form.inert = true;
+      try {
+        const response = await fetch(location.pathname, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const message = await response.text();
+        feedback.textContent = message || "Reopen the panel and try again.";
+        if (!response.ok) {
+          form.inert = false;
+          return;
+        }
+        form.hidden = true;
+        feedback.className = "done";
+        feedback.textContent += " You can close this tab.";
+      } catch {
+        form.inert = false;
+        feedback.textContent =
+          "Connection lost. Reopen the panel to check the saved value.";
+      }
+    }
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!save.disabled)
+        finish({ limit: toggle.checked ? field.valueAsNumber : null });
+    });
+    cancel.addEventListener("click", () => finish({ cancel: true }));
+    render();
+  </script>
+</html>

@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "codex-agent-limit"
+version = "1.0.0"
+description = "Per-project concurrency control for Codex subagents"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+license = { file = "LICENSE" }
+
+[project.scripts]
+codex-agent-limit = "codex_agent_limit.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "plugins/agent-limit/skills/agent-limit/scripts"}
+packages = ["codex_agent_limit"]
+
+[tool.setuptools.package-data]
+codex_agent_limit = ["panel.html"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*.py" = ["E402"]
