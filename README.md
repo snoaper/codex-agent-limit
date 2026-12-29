@@ -8,7 +8,7 @@ This independent plugin opens a local browser panel. You can launch it from a Co
 
 ## Quick start
 
-[Download the portable app](https://github.com/snoaper/codex-agent-limit/releases/latest/download/codex-agent-limit.pyz) · [Download the plugin ZIP](https://github.com/snoaper/codex-agent-limit/releases/latest/download/codex-agent-limit.zip)
+[Download the portable app](https://raw.githubusercontent.com/snoaper/codex-agent-limit/v1.0.1/downloads/codex-agent-limit.pyz) · [Download the plugin ZIP](https://github.com/snoaper/codex-agent-limit/archive/refs/tags/v1.0.1.zip)
 
 Use Python 3.11 or newer. The control has no third-party runtime dependencies or API keys. Choose one of the following ways to launch it.
 
@@ -47,7 +47,7 @@ The plugin runs in the environment hosting the thread. For local files and a loc
 Install the command once with [uv](https://docs.astral.sh/uv/) from GitHub.
 
 ```sh
-uv tool install git+https://github.com/snoaper/codex-agent-limit.git@v1.0.0
+uv tool install git+https://github.com/snoaper/codex-agent-limit.git@v1.0.1
 ```
 
 From the **target project root**, register the shortcut:
@@ -107,6 +107,6 @@ python3 tools/build.py
 python3 -I dist/codex-agent-limit.pyz --help
 ```
 
-The build script creates a portable Python zip application from an explicit list of files. See the [Codex configuration reference](https://developers.openai.com/codex/config-reference/), [local environments](https://developers.openai.com/codex/app/local-environments/), and [plugin packaging guide](https://developers.openai.com/codex/plugins/build/).
+The build script creates a portable Python zip application from an explicit list of files. Compare it with the [published checksum](downloads/SHA256SUMS) or run the script from source. See the [Codex configuration reference](https://developers.openai.com/codex/config-reference/), [local environments](https://developers.openai.com/codex/app/local-environments/), and [plugin packaging guide](https://developers.openai.com/codex/plugins/build/).
 
 Released under the [MIT License](LICENSE). Independent community project.

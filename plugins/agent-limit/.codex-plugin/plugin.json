@@ -1,6 +1,6 @@
 {
   "name": "agent-limit",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Set a per-project cap on concurrent Codex subagents with a local slider or a direct command.",
   "author": { "name": "snoaper" },
   "skills": "./skills/",
