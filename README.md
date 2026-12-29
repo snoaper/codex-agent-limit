@@ -8,6 +8,8 @@ This independent plugin opens a local browser panel. You can launch it from a Co
 
 ## Quick start
 
+[Download the portable app](https://github.com/snoaper/codex-agent-limit/releases/latest/download/codex-agent-limit.pyz) · [Download the plugin ZIP](https://github.com/snoaper/codex-agent-limit/releases/latest/download/codex-agent-limit.zip)
+
 Use Python 3.11 or newer. The control has no third-party runtime dependencies or API keys. Choose one of the following ways to launch it.
 
 ### From the downloaded source
@@ -22,14 +24,14 @@ On Windows, use `py -3 -I` in place of `python3 -I`. You can also run the portab
 
 ### As a Codex plugin
 
-Use a current Codex CLI with support for custom plugin marketplaces. From the extracted repository root, run:
+Use a current Codex CLI with support for custom plugin marketplaces. Run these commands in a terminal:
 
 ```sh
-codex plugin marketplace add .
+codex plugin marketplace add snoaper/codex-agent-limit
 codex plugin add agent-limit@snoaper-tools
 ```
 
-For a GitHub installation, replace the first command with `codex plugin marketplace add snoaper/codex-agent-limit`. The plugin is distributed through this repository's marketplace. Availability on managed devices depends on policy.
+For a local installation from the extracted repository root, replace the first command with `codex plugin marketplace add .`. The plugin is distributed through this repository's marketplace. Availability on managed devices depends on policy.
 
 Open a new local thread in the intended project, select **Agent Limit**, and ask:
 
@@ -42,10 +44,10 @@ The plugin runs in the environment hosting the thread. For local files and a loc
 
 ### As a desktop project action
 
-Install the command once with [uv](https://docs.astral.sh/uv/) from the extracted repository root.
+Install the command once with [uv](https://docs.astral.sh/uv/) from GitHub.
 
 ```sh
-uv tool install .
+uv tool install git+https://github.com/snoaper/codex-agent-limit.git@v1.0.0
 ```
 
 From the **target project root**, register the shortcut:
